@@ -1,0 +1,3 @@
+﻿Model,Model structure,Mean training MAE,Mean validation MAE,Final test MAE
+Ridge,45 coefficients + intercept,235.10042439851154,455.8880304988185,327.16002691551563
+Random forest,"100 trees, 385,915 leaves in total",44.98796004303477,317.27440599474573,365.1602289500174

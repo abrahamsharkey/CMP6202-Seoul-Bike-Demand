@@ -1,25 +1,38 @@
-## Prediction task
+# Predicting hourly bike rentals in Seoul
 
-This project uses supervised regression to predict hourly bicycle rental demand in Seoul.
-
-- Target: Rented Bike Count.
-- Inputs: weather, time and calendar information.
-- Purpose: support bicycle availability planning.
-
-Research question: How accurately can machine learning models predict hourly bicycle rental demand using these features?
+This project uses weather, time of day and calendar information to predict how many bikes will be rented each hour in Seoul. The aim is to help the bike sharing service plan for busy periods.
 
 ## Dataset
 
-- Name: Seoul Bike Sharing Demand.
-- Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand).
-- Dataset citation: [Seoul Bike Sharing Demand (2020)](https://doi.org/10.24432/C5F62R).
-- Local file: `data/raw/SeoulBikeData.csv`.
-- Size: 8,760 records and 14 columns, including the target.
-- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-- Accessed: 3 October 2026.
+The [original CSV](data/raw/SeoulBikeData.csv) contains 8,760 hourly records and 14 columns. The models predict `Rented Bike Count`.
 
-The original CSV is kept unchanged. Dataset attribution and the licence apply to the data.
+- Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand) (accessed 3 October 2026)
+- Citation: [Seoul Bike Sharing Demand (2020)](https://doi.org/10.24432/C5F62R)
+- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 
-## Current progress
+## Results
 
-The prediction task has been defined and the original dataset downloaded. Data preparation, exploratory analysis and model development are still to be completed.
+The first 7,008 hours were used for training and validation. In each of the five validation periods, the models were trained only on earlier hours. The final 1,752 hours were kept for testing.
+
+| Model | Test mean absolute error (rentals per hour) |
+| --- | ---: |
+| Ridge regression | 327.16 |
+| Random forest | 365.16 |
+| Calendar baseline (weekday and hour) | 373.39 |
+
+The random forest had the lowest validation error, but Ridge was more accurate on the final test. Shuffling humidity increased Ridge’s test error the most. For the random forest, shuffling the hour of day made the biggest difference.
+
+## How to run
+
+From the project folder, install the dependencies:
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+Open the notebooks in VS Code or Jupyter, select the same Python environment and run all cells in this order:
+
+1. [Explore the data](notebooks/01_data_exploration.ipynb)
+2. [Train and evaluate the models](notebooks/02_modelling.ipynb)
+
+The notebooks save the [figures](reports/figures/) and [results tables](reports/tables/).
