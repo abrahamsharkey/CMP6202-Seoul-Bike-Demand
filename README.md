@@ -24,6 +24,8 @@ The random forest had the lowest validation error, but Ridge was more accurate o
 
 ## How to run
 
+Both notebooks were run using Python 3.13.16.
+
 From the project folder, install the dependencies:
 
 ```sh
